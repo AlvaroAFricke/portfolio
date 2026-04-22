@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+
 interface Props {
   titulo: string;
   descripcion: string;
@@ -24,10 +26,18 @@ const modalId = `project-modal-${index}`;
   tabindex="0"
   role="button"
   aria-haspopup="dialog"
-  aria-label={`Ver detalle: ${titulo}`}
+  aria-label={`Ver detalle del proyecto: ${titulo}`}
 >
   <div class="project-card__image-wrap">
-    <img src={imagen} alt={titulo} loading="lazy" />
+    <img 
+      src={imagen} 
+      alt={`Captura de pantalla del proyecto ${titulo}`} 
+      loading="lazy" 
+      decoding="async"
+      width="600"
+      height="400"
+    />
+
     <div class="project-card__overlay"></div>
     <span class="project-card__badge">{categoria}</span>
   </div>

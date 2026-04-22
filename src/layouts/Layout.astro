@@ -16,20 +16,59 @@ import { sections } from "../data/data.js";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Primario -->
+    <title>Alvaro Fricke | Desarrollador de Software & Ingeniería en Computación</title>
+    <meta name="title" content="Alvaro Fricke | Desarrollador de Software & Ingeniería en Computación" />
     <meta
       name="description"
-      content="Portafolio de Alvaro Fricke — Desarrollador de Software, Ingeniería en Computación, Gestión de Redes y Servidores."
+      content="Portafolio profesional de Alvaro Fricke. Desarrollador de Software especializado en integraciones de sistemas (HubSpot), aplicaciones web a medida y gestión de infraestructura de redes."
     />
     <meta name="author" content="Alvaro Fricke" />
-    <meta property="og:title" content="Alvaro Fricke — Portafolio" />
+    <meta name="keywords" content="Alvaro Fricke, Desarrollador de Software, Ingeniería en Computación, HubSpot Developer, Argentina, Integraciones de Sistemas, Portfolio" />
+    <link rel="canonical" href={Astro.url.href} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:title" content="Alvaro Fricke | Desarrollador de Software" />
     <meta
       property="og:description"
       content="Desarrollador de software especializado en integraciones de sistemas, aplicaciones web y gestión de infraestructura."
     />
+    <meta property="og:image" content={new URL("/og-image.png", Astro.site)} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={Astro.url.href} />
+    <meta property="twitter:title" content="Alvaro Fricke | Desarrollador de Software" />
+    <meta
+      property="twitter:description"
+      content="Desarrollador de software especializado en integraciones de sistemas, aplicaciones web y gestión de infraestructura."
+    />
+    <meta property="twitter:image" content={new URL("/og-image.png", Astro.site)} />
+
+    <!-- Datos Estructurados (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alvaro Fricke",
+        "jobTitle": "Software Developer",
+        "url": "https://alvarofricke.com.ar",
+        "sameAs": [
+          "https://github.com/alvarof97",
+          "https://linkedin.com/in/alvarofricke"
+        ],
+        "description": "Portafolio de Alvaro Fricke — Desarrollador de Software especializado en integraciones de sistemas y gestión de servidores."
+      }
+    </script>
+
     <!-- Icono Navegador -->
     <link
       rel="icon"
-      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGcgZmlsbD0iIzA1OTY2OSI+PHBhdGggZD0iTTEyLjU2MyA5LjE2M2MtLjE3IDAtLjMzLS4wNy0uNDQtLjIyYS41NC41NCAwIDAgMSAuMS0uNzZjLjA1LS4wMzcuODc3LS42NTkgMi4wNy0uNTFhLjU1LjU1IDAgMCAxLS4xMyAxLjA5Yy0uNzUtLjEtMS4yNS4yNy0xLjI3LjI5Yy0uMS4wNy0uMjEuMTEtLjMzLjExbTYuNTMtLjExYy4xLjA3LjIxLjExLjMzLjExYy4xNyAwIC4zMy0uMDguNDQtLjIxYy4xOC0uMjQuMTQtLjU4LS4xLS43N2gtLjAwMWMtLjA1LS4wMzctLjg3Ny0uNjU5LTIuMDctLjUxYS41NS41NSAwIDAgMCAuMTMgMS4wOWMuNzItLjA4NyAxLjIxMi4yNSAxLjI2Ny4yODh6bS02Ljk5IDEuNDVjLjE1LS42Mi43MS0xLjA4IDEuMzgtMS4wOGMuNjkgMCAxLjI3LjQ5IDEuNCAxLjE1YS4yMy4yMyAwIDAgMS0uMjMuMjhoLS4wOHEuMDMtLjEyLjAzLS4yNGMwLS41LS40LS45MS0uOTEtLjkxYS45MTMuOTEzIDAgMCAwLS44OCAxLjE1aC0uNDRjLS4xOCAwLS4zMi0uMTgtLjI3LS4zNW0yLjM1IDMuMDRjLjQzLjIzLjk0LjM2IDEuNDguMzZzMS4wNC0uMTMgMS40OC0uMzZjLjE0LS4wNy4zLjA5LjIxLjIzYy0uMzYuNTUtLjk4LjkyLTEuNjkuOTJzLTEuMzMtLjM3LTEuNjktLjkyYy0uMDktLjE0LjA2LS4zMS4yMS0uMjNtMy45Mi00LjEyYy42NyAwIDEuMjMuNDYgMS4zOCAxLjA4Yy4wNC4xOC0uMDkuMzUtLjI3LjM1aC0uNDRxLjAzLS4xMi4wMy0uMjRjMC0uNS0uNDEtLjkxLS45MS0uOTFhLjkuOSAwIDAgMC0uOTEuOTFxMCAuMTIuMDMuMjRoLS4wOGEuMjMuMjMgMCAwIDEtLjIzLS4yOGMuMTMtLjY2LjctMS4xNSAxLjQtMS4xNSIvPjxwYXRoIGQ9Ik0xMy42OTMgMTAuMDgzYS41MTYuNTE2IDAgMCAxIC40Ni43NmgtLjkyYS41Mi41MiAwIDAgMSAuMDE2LS41MTNhLjE2LjE2IDAgMSAwIC4yNC0uMjA2YS41LjUgMCAwIDEgLjIwNC0uMDRtNC40Ny0uMDAxYS41LjUgMCAwIDAtLjE5LjAzNWEuMTYuMTYgMCAxIDEtLjI0NC4xOTZhLjUyLjUyIDAgMCAwLS4wMjYuNTNoLjkycS4wNi0uMTA1LjA2LS4yNGMwLS4yOS0uMjMtLjUyLS41Mi0uNTJtLTMuMDggMi4xNTlsLjUzLTEuNzFjLjEyLS4zOC42NS0uMzguNzYgMGwuNTMgMS43MWMuMTEuMzUtLjE1LjcxLS41Mi43MWgtLjc4Yy0uMzcgMC0uNjMtLjM2LS41Mi0uNzEiLz48cGF0aCBkPSJNMTUuMzgyIDEuNzM3Yy40MjYuMTQ0Ljg3OC4xNCAxLjI5LS4wMDhsLjAwNy0uMDAyYTIuNzggMi43OCAwIDAgMSAyLjg2NS42NmwuODE2LjgxNWMuMjA5LjIuNDM3LjM2Ny42ODQuNDlsLjQyMi4yMTJhMi40MjYgMi40MjYgMCAwIDEgMS4yOTYgMi42M2wtLjQ1NyAyLjUwNGEyLjEyMSAyLjEyMSAwIDAgMS0uODg3IDMuNjM0bC0uMSAxLjQwN2EzLjkgMy45IDAgMCAxLS40OTcgMS41NzdoNS41ODNjLjU1IDAgMS4wMDYuNDU2IDEuMDA2IDEuMDI5djkuMzc4YTQuMDIgNC4wMiAwIDAgMSAyLjk4MiAyLjM4bC4wMDIuMDA1Yy40MS45OS0uMzM3IDIuMDUyLTEuMzgyIDIuMDUySDIuOTkyYy0xLjA4NyAwLTEuNzg2LTEuMTA0LTEuMzctMi4wODVsLjAwMi0uMDA1YTQuMDEgNC4wMSAwIDAgMSAyLjk3LTIuMzV2LTkuMzc1YzAtLjU3My40NTYtMS4wMjkgMS4wMDYtMS4wMjloNS42YTMuOSAzLjkgMCAwIDEtLjQ5Ny0xLjU3N2wtLjAwMS0uMDE0bC0uMDk4LTEuMzg4YTIuMTIgMi4xMiAwIDAgMS0uOTEtMy42MzhsLS40NTYtMi41MDNhMi40NiAyLjQ2IDAgMCAxIDEuMzE5LTIuNjMzbC40Mi0uMjFjLjI1NS0uMTI4LjQ4LS4yODcuNjgtLjQ4N2wuMDAyLS4wMDFsMS4wMDctLjk5OGEyLjM3IDIuMzcgMCAwIDEgMi43MTYtLjQ3bTYuMTkzIDguNjkzbC0uMDggMS4xM2ExLjEyIDEuMTIgMCAwIDAgLjQyNC0xLjM4N2ExLjIgMS4yIDAgMCAxLS4zNDQuMjU3bS0xMS40OTYtLjI1MnEtLjA4OC4yMDQtLjA5LjQ0YzAgLjQwNS4yMTUuNzYuNTM4Ljk1N2wtLjA4LTEuMTI0YTEuMiAxLjIgMCAwIDEtLjM2OC0uMjczbTEwLjU0OC0xLjg2YS40LjQgMCAwIDAtLjA2My0uMDdsLS4yMDktLjE3OGwtLjAwNS0uMDA1YTEuNjUgMS42NSAwIDAgMS0uNTU3LTEuMTY2bC0uMDAyLS4wOVY1Ljk1cS0uMDAyLS4wMjUtLjAwNy0uMDI3bC0uMDA0LS4wMDRsLS4wMS0uMDA0QzE5LjE2MSA1Ljc2MyAxNy44NDIgNS41IDE2IDUuNWMtMS44MzcgMC0zLjE1NC4yNjItMy43NjMuNDE0YzAgMC0uMDA5LjAwMy0uMDE3LjAxNGwtLjAwNS4wMDlsLS4wMDUuMDEzdi44N2ExLjcgMS43IDAgMCAxLS41NiAxLjI1NWwtLjAwNy4wMDdsLS4xODIuMTU0bC0uMDEuMDFhLjQ1LjQ1IDAgMCAwLS4xMzIuMzRsLjM4IDUuNDAyYTIuODQgMi44NCAwIDAgMCAuNzM0IDEuNjY4aDcuMTU1Yy40LS40MzEuNjY4LTEuMDA1LjczNC0xLjY2OGwuMzgtNS40MTNhLjQ0LjQ0IDAgMCAwLS4wNzUtLjI1N00yLjk5MiAyOS41aDEuNTF2LTIuMzk1Yy0uODguMjQtMS41OTkuODc0LTEuOTYgMS43MDJhLjQ5My40OTMgMCAwIDAgLjQ1LjY5M20yNC41MSAwaDEuNTFhLjQ5LjQ5IDAgMCAwIC40Ni0uNjY2YTMuMDMgMy4wMyAwIDAgMC0xLjk3LTEuNzI2em0tMTIuNjUtOC4yYS41LjUgMCAwIDAtLjUuNXYyLjM1YS41LjUgMCAwIDAgLjUuNWgyLjI5NmEuNS41IDAgMCAwIC41LS41VjIxLjhhLjUuNSAwIDAgMC0uNS0uNXoiLz48L2c+PC9zdmc+"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGcgZmlsbD0iIzA1OTY2OSI+PHBhdGggZD0iTTEyLjU2MyA5LjE2M2MtLjE3IDAtLjMzLS4wNy0uNDQtLjIyYS41NC41NCAwIDAgMSAuMS0uNzZjLjA1LS4wMzcuODc3LS42NTkgMi4wNy0uNTFhLjU1LjU1IDAgMCAxLS4xMyAxLjA5Yy0uNzUtLjEtMS4yNS4yNy0xLjI3LjI5Yy0uMS4wNy0uMjEuMTEtLjMzLjExbTYuNTMtLjExYy4xLjA3LjIxLjExLjMzLjExYy4xNyAwIC4zMy0uMDguNDQtLjIxYy4xOC0uMjQuMTQtLjU4LS4xLS43N2gtLjAwMWMtLjA1LS4wMzctLjg3Ny0uNjU5LTIuMDctLjUxYS41NS41NSAwIDAgMCAuMTMgMS4wOWMuNzItLjA4NyAxLjIxMi4yNSAxLjI2Ny4yODh6bS02Ljk5IDEuNDVjLjE1LS42Mi43MS0xLjA4IDEuMzgtMS4wOGMuNjkgMCAxLjI3LjQ5IDEuNCAxLjE1YS4yMy4yMyAwIDAgMS0uMjMuMjhoLS4wOHEuMDMtLjEyLjAzLS4yNGMwLS41LS40LS45MS0uOTEtLjkxYS45MTMuOTEzIDAgMCAwLS44OCAxLjE1aC0uNDRjLS4xOCAwLS4zMi0uMTgtLjI3LS4zNW0yLjM1IDMuMDRjLjQzLjIzLjk0LjM2IDEuNDguMzZzMS4wNC0uMTMgMS40OC0uMzZjLjE0LS4wNy4zLjA5LjIxLjIzYy0uMzYuNTUtLjk4LjkyLTEuNjkuOTJzLTEuMzMtLjM3LTEuNjktLjkyYy0uMDktLjE0LjA2LS4zMS4yMS0uMjNtMy45Mi00LjEyYy42NyAwIDEuMjMuNDYgMS4zOCAxLjA4Yy4wNC4xOC0uMDkuMzUtLjI3LjM1aC0uNDRxLjAzLS4xMi4wMy0uMjRoLS4wOGEuMjMuMjMgMCAwIDEtLjIzLS4yOGMuMTMtLjY2LjctMS4xNSAxLjQtMS4xNSIvPjxwYXRoIGQ9Ik0xMy42OTMgMTAuMDgzYS41MTYuNTE2IDAgMCAxIC40Ni43NmgtLjkyYS41Mi41MiAwIDAgMSAuMDE2LS41MTNhLjE2LjE2IDAgMSAwIC4yNC0uMjA2YS41LjUgMCAwIDEgLjIwNC0uMDRtNC40Ny0uMDAxYS41LjUgMCAwIDAtLjE5LjAzNWEuMTYuMTYgMCAxIDEtLjI0NC4xOTZhLjUyLjUyIDAgMCAwLS4wMjYuNTNoLjkycS4wNi0uMTA1LjA2LS4yNGMwLS4yOS0uMjMtLjUyLS41Mi0uNTJtLTMuMDggMi4xNTlsLjUzLTEuNzFjLjEyLS4zOC42NS0uMzguNzYgMGwuNTMgMS43MWMuMTEuMzUtLjE1LjcxLS41Mi43MWgtLjc4Yy0uMzcgMC0uNjMtLjM2LjUyLS43MSIvPjxwYXRoIGQ9Ik0xNS4zODIgMS43MzdjLjQyNi4xNDQuODc4LjE0IDEuMjktLjAwOGwuMDA3LS4wMDJhMi43OCAyLjc4IDAgMCAxIDIuODY1LjY2bC44MTYuODE1Yy4yMDkuMi40MzcuMzY3LjY4NC40OWwuNDIyLjIxMmEyLjQyNiAyLjQyNiAwIDAgMSAxLjI5NiAyLjYzbC0uNDU3IDIuNTA0YTIuMTIxIDIuMTIxIDAgMCAxLS44ODcgMy42MzRsLS4xIDEuNDA3YTMuOSAzLjkgMCAwIDEtLjQ5NyAxLjU3N2g1LjU4M2MuNTUgMCAxLjAwNi40NTYgMS4wMDYgMS4wMjl2OS4zNzhhNC4wMiA0LjAyIDAgMCAxIDIuOTgyIDIuMzhsLjAwMi4wMDVjLjQxLjk5LS4zMzcgMi4wNTItMS4zODIgMi4wNTJIMi45OTJjLTEuMDg3IDAtMS43ODYtMS4xMDQtMS4zNy0yLjA4NWwuMDAyLS4wMDVhNC4wMSA0LjAxIDAgMCAxIDIuOTctMi4zNXYtOS4zNzVjMC0uNTczLjQ1Ni0xLjAyOSAxLjAwNi0xLjAyOWg1LjZhMy45IDMuOSAwIDAgMS0uNDk3LTEuNTc3bC0uMDAxLS4wMTRsLS4wOTgtMS4zODhhMi4xMiAyLjEyIDAgMCAxLS45MS0zLjYzOGwtLjQ1Ni0yLjUwM2EyLjQ2IDIuNDYgMCAwIDEgMS4zMTktMi42MzNsLjQyLS4yMWMuMjU1LS4xMjguNDgtLjI4Ny42OC0uNDg3bC4wMDItLjAwMWwxLjAwNy0uOTk4YTIuMzcgMi4zNyAwIDAgMSAyLjcxNi0uNDdtNi4xOTMgOC42OTNsLS4wOCAxLjEzYTEuMTIgMS4xMiAwIDAgMCAuNDI0LTEuMzg3YTEuMiAxLjIgMCAwIDEtLjM0NC4yNTdtLTExLjQ5Ni0uMjUycS0uMDg4LjIwNC0uMDkuNDRjMCAuNDA1LjIxNS43Ni41MzguOTU3bC0uMDgtMS4xMjRhMS4yIDEuMiAwIDAgMS0uMzY4LS4yNzNtMTAuNTQ4LTEuODZhLjQgLjQgMCAwIDAtLjA2My0uMDdsLS4yMDktLjE3OGwtLjAwNS0uMDA1YTEuNjUgMS42NSAwIDAgMS0uNTU3LTEuMTY2bC0uMDAyLS4wOVY1Ljk1cS0uMDAyLS4wMjUtLjAwNy0uMDI3bC0uMDA0LS4wMDRsLS4wMS0uMDA0QzE5LjE2MSA1Ljc2MyAxNy44NDIgNS41IDE2IDUuNWMtMS44MzcgMC0zLjE1NC4yNjItMy43NjMuNDE0YzAgMC0uMDA5LjAwMy0uMDE3LjAxNGwtLjAwNS4wMDlsLS4wMDUuMDEzdi44N2ExLjcgMS43IDAgMCAxLS41NiAxLjI1NWwtLjAwNy4wMDdsLS4xODIuMTU0bC0uMDEuMDFhLjQ1LjQ1IDAgMCAwLS4xMzIuMzRsLjM4IDUuNDAyYTIuODQgMi44NCAwIDAgMCAuNzM0IDEuNjY4aDcuMTU1Yy40LS40MzEuNjY4LTEuMDA1LjczNC0xLjY2OGwuMzgtNS40MTNhLjQ0LjQ0IDAgMCAwLS4wNzUtLjI1N00yLjk5MiAyOS41aDEuNTF2LTIuMzk1Yy0uODguMjQtMS41OTkuODc0LTEuOTYgMS43MDJhLjQ5My40OTMgMCAwIDAgLjQ1LjY5M20yNC41MSAwaDEuNTFhLjQ5LjQ5IDAgMCAwIC40Ni0uNjY2YTMuMDMgMy4wMyAwIDAgMC0xLjk3LTEuNzI2em0tMTIuNjUtOC4yYS41LjUgMCAwIDAtLjUuNXYyLjM1YS41LjUgMCAwIDAgLjUuNWgyLjI5NmEuNS41IDAgMCAwIC41LS41VjIxLjhhLjUuNSAwIDAgMC0uNS0uNXoiLz48L2c+PC9zdmc+"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,7 +76,6 @@ import { sections } from "../data/data.js";
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <title>Alvaro Fricke | Portafolio</title>
   </head>
   <body>
     <!-- Left dot navigation -->
