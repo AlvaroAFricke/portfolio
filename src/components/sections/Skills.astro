@@ -1,0 +1,27 @@
+---
+import { skills } from "../../data/data.js";
+import SkillCard from "../cards/SkillCard.astro";
+---
+
+<section id="skills" class="relative" style="border-top:1px solid var(--color-border)">
+  <div class="section-wrapper">
+    <p data-animate="fade" class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:var(--color-primary)">
+      Competencias
+    </p>
+    <h2 data-animate class="section-title">{skills.titulo}</h2>
+    <div data-animate data-delay="100" class="section-divider"></div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        skills.items.map((skill, i) => (
+          <SkillCard
+            titulo={skill.titulo}
+            descripcion={skill.descripcion}
+            icono={skill.icono}
+            index={i}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

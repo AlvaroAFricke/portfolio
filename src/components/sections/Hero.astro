@@ -1,0 +1,85 @@
+---
+import { hero } from "../../data/data.js";
+---
+
+<section
+  id="hero"
+  class="relative flex min-h-screen items-center overflow-hidden"
+>
+  <!-- Ambient blobs -->
+  <div
+    class="hero-blob"
+    style="width:600px;height:600px;background:hsl(152,70%,45%/0.06);top:-10%;left:-15%;"
+  >
+  </div>
+  <div
+    class="hero-blob"
+    style="width:400px;height:400px;background:hsl(180,60%,55%/0.05);bottom:5%;right:-10%;"
+  >
+  </div>
+
+  <div class="section-wrapper relative z-10 flex flex-col gap-6 py-0">
+    <!-- Saludo -->
+    <p
+      data-animate="fade"
+      class="text-sm font-semibold uppercase tracking-widest"
+      style="color:var(--color-primary)"
+    >
+      {hero.saludo}
+    </p>
+
+    <!-- Nombre -->
+    <h1
+      data-animate
+      data-delay="100"
+      class="gradient-text text-5xl font-black leading-none tracking-tight sm:text-6xl lg:text-7xl"
+    >
+      {hero.nombre}
+    </h1>
+
+    <!-- Profesion -->
+    <p
+      data-animate
+      data-delay="200"
+      class="max-w-xl text-lg leading-relaxed"
+      style="color:var(--color-muted)"
+    >
+      {hero.profesion}
+    </p>
+
+    <!-- CTA buttons -->
+    <div data-animate data-delay="300" class="flex flex-wrap gap-4">
+      <a href={hero.ctaHref} class="btn-primary">
+        {hero.cta}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+      <a href="#contact" class="btn-outline">Contactame</a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div
+      data-animate="fade"
+      data-delay="500"
+      class="mt-10 flex items-center gap-3"
+    >
+      <div class="h-px w-10" style="background:var(--color-border)"></div>
+      <span class="text-xs tracking-widest" style="color:var(--color-muted)"
+        >Descubre más</span
+      >
+      <div class="h-px w-10" style="background:var(--color-border)"></div>
+    </div>
+  </div>
+</section>

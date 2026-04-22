@@ -1,0 +1,30 @@
+---
+import { projects } from "../../data/data.js";
+import ProjectCard from "../cards/ProjectCard.astro";
+---
+
+<section id="projects" class="relative" style="border-top:1px solid var(--color-border)">
+  <div class="section-wrapper">
+    <p data-animate="fade" class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:var(--color-primary)">
+      Mi trabajo
+    </p>
+    <h2 data-animate class="section-title">{projects.titulo}</h2>
+    <div data-animate data-delay="100" class="section-divider"></div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.items.map((project, i) => (
+          <ProjectCard
+            titulo={project.titulo}
+            descripcion={project.descripcion}
+            imagen={project.imagen}
+            link={project.link}
+            technologies={project.technologies}
+            categoria={project.categoria}
+            index={i}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { experience } from "../../data/data.js";
+import ExperienceCard from "../cards/ExperienceCard.astro";
+---
+
+<section id="experience" class="relative" style="border-top:1px solid var(--color-border)">
+  <div class="section-wrapper">
+    <p data-animate="fade" class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:var(--color-primary)">
+      Trayectoria
+    </p>
+    <h2 data-animate class="section-title">{experience.titulo}</h2>
+    <div data-animate data-delay="100" class="section-divider"></div>
+
+    <!-- Cards grid -->
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        experience.items.map((item, i) => (
+          <ExperienceCard
+            titulo={item.titulo}
+            descripcion={item.descripcion}
+            periodo={item.periodo}
+            index={i}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

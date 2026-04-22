@@ -1,0 +1,166 @@
+---
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen: string;
+  link: string;
+  technologies: string[];
+  categoria: string;
+  index: number;
+}
+
+const { titulo, descripcion, imagen, link, technologies, categoria, index } = Astro.props;
+const delay = String(index * 100);
+const cardId = `project-card-${index}`;
+const modalId = `project-modal-${index}`;
+---
+
+<!-- Card -->
+<article
+  id={cardId}
+  data-animate
+  data-delay={delay}
+  class="card project-card"
+  tabindex="0"
+  role="button"
+  aria-haspopup="dialog"
+  aria-label={`Ver detalle: ${titulo}`}
+>
+  <div class="project-card__image-wrap">
+    <img src={imagen} alt={titulo} loading="lazy" />
+    <div class="project-card__overlay"></div>
+    <span class="project-card__badge">{categoria}</span>
+  </div>
+
+  <div class="project-card__body">
+    <h3 class="project-card__title">{titulo}</h3>
+    <p class="project-card__desc">{descripcion}</p>
+
+    <div class="project-card__footer">
+      <div class="project-card__techs">
+        {technologies.map((tech) => <span class="tech-badge">{tech}</span>)}
+      </div>
+      <span class="project-card__hint">Click para ver más →</span>
+    </div>
+  </div>
+</article>
+
+<!-- Modal -->
+<div
+  id={modalId}
+  role="dialog"
+  aria-modal="true"
+  aria-label={titulo}
+  style="display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:1rem"
+>
+  <!-- Backdrop -->
+  <div
+    class="modal-backdrop"
+    style="position:absolute;inset:0;background:hsl(160 12% 4% / 0.88);backdrop-filter:blur(6px)"
+  ></div>
+
+  <!-- Panel -->
+  <div
+    class="modal-panel"
+    style="position:relative;width:100%;max-width:640px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:1.25rem;overflow:hidden;display:flex;flex-direction:column;max-height:90vh;box-shadow:0 24px 80px hsl(0 0% 0% / 0.5)"
+  >
+    <!-- Image header -->
+    <div style="position:relative;height:220px;flex-shrink:0;overflow:hidden">
+      <img
+        src={imagen}
+        alt={titulo}
+        style="width:100%;height:100%;object-fit:cover"
+      />
+      <div style="position:absolute;inset:0;background:linear-gradient(to top, var(--color-surface) 0%, transparent 55%)"></div>
+
+      <!-- Close -->
+      <button
+        class="modal-close"
+        aria-label="Cerrar"
+        style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:hsl(160 12% 6% / 0.8);border:1px solid var(--color-border);color:var(--color-muted);display:flex;align-items:center;justify-content:center;cursor:pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+
+      <!-- Category -->
+      <span style="position:absolute;bottom:14px;left:16px;background:hsl(152 50% 30% / 0.65);border:1px solid hsl(152 50% 30% / 0.5);color:var(--color-primary);font-size:0.68rem;font-weight:700;letter-spacing:0.06em;padding:3px 10px;border-radius:999px;backdrop-filter:blur(4px)">
+        {categoria}
+      </span>
+    </div>
+
+    <!-- Body -->
+    <div style="display:flex;flex-direction:column;gap:1.25rem;padding:1.5rem;overflow-y:auto">
+      <h2 style="font-size:1.2rem;font-weight:800;color:var(--color-text)">{titulo}</h2>
+      <p style="font-size:0.875rem;color:var(--color-muted);line-height:1.75">{descripcion}</p>
+
+      <!-- Technologies -->
+      <div style="display:flex;flex-direction:column;gap:0.5rem">
+        <p style="font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-primary)">Tecnologías</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          {technologies.map((tech) => <span class="tech-badge">{tech}</span>)}
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+        style="justify-content:center;margin-top:0.5rem"
+      >
+        Ver proyecto en vivo
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ cardId, modalId }}>
+  const card = document.getElementById(cardId);
+  const modal = document.getElementById(modalId);
+  if (!card || !modal) return;
+
+  const backdrop = modal.querySelector(".modal-backdrop");
+  const panel = modal.querySelector(".modal-panel");
+  const closeBtn = modal.querySelector(".modal-close");
+
+  function openModal() {
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+    panel.style.opacity = "0";
+    panel.style.transform = "scale(0.94) translateY(10px)";
+    panel.style.transition = "none";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        panel.style.transition = "opacity 260ms ease, transform 260ms ease";
+        panel.style.opacity = "1";
+        panel.style.transform = "scale(1) translateY(0)";
+      });
+    });
+  }
+
+  function closeModal() {
+    panel.style.transition = "opacity 200ms ease, transform 200ms ease";
+    panel.style.opacity = "0";
+    panel.style.transform = "scale(0.94) translateY(10px)";
+    setTimeout(() => {
+      modal.style.display = "none";
+      document.body.style.overflow = "";
+    }, 200);
+  }
+
+  card.addEventListener("click", openModal);
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(); }
+  });
+  backdrop?.addEventListener("click", closeModal);
+  closeBtn?.addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.style.display !== "none") closeModal();
+  });
+</script>

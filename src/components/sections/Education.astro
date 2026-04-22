@@ -1,0 +1,28 @@
+---
+import { education } from "../../data/data.js";
+import EducationCard from "../cards/EducationCard.astro";
+---
+
+<section id="education" class="relative" style="border-top:1px solid var(--color-border)">
+  <div class="section-wrapper">
+    <p data-animate="fade" class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:var(--color-primary)">
+      Formación académica
+    </p>
+    <h2 data-animate class="section-title">{education.titulo}</h2>
+    <div data-animate data-delay="100" class="section-divider"></div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        education.items.map((item, i) => (
+          <EducationCard
+            titulo={item.titulo}
+            descripcion={item.descripcion}
+            institucion={item.institucion}
+            periodo={item.periodo}
+            index={i}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

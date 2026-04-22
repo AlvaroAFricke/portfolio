@@ -1,0 +1,22 @@
+---
+interface Props {
+  titulo: string;
+  descripcion: string;
+  periodo: string;
+  index: number;
+}
+
+const { titulo, descripcion, periodo, index } = Astro.props;
+const delay = String(index * 150);
+---
+
+<div data-animate data-delay={delay} class="card">
+  <div class="exp-card">
+    <div class="exp-card__header">
+      <h3 class="exp-card__title">{titulo}</h3>
+      <span class="exp-card__period">{periodo}</span>
+    </div>
+    <div class="exp-card__divider"></div>
+    <p class="exp-card__desc">{descripcion}</p>
+  </div>
+</div>

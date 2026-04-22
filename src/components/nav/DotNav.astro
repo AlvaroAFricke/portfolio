@@ -1,0 +1,23 @@
+---
+interface Props {
+  sections: Array<{ id: string; label: string }>;
+}
+const { sections } = Astro.props;
+---
+
+<nav
+  class="fixed left-5 top-1/2 z-50 -translate-y-1/2 hidden md:flex flex-col gap-4"
+  aria-label="Navegación de secciones"
+>
+  {
+    sections.map((section) => (
+      <a
+        href={`#${section.id}`}
+        class="dot-nav__dot"
+        data-target={section.id}
+        data-label={section.label}
+        aria-label={section.label}
+      />
+    ))
+  }
+</nav>
