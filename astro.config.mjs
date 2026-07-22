@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://alvarofricke.com.ar',
+  site: 'https://www.alvarofricke.com.ar',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()]

@@ -221,10 +221,10 @@ export const footer = {
   nombre: "Alvaro Fricke",
   copy: `© ${new Date().getFullYear()} Alvaro Fricke. Todos los derechos reservados.`,
   links: [
-    { label: "GitHub", href: "https://github.com/", icono: "github" },
+    { label: "GitHub", href: "https://github.com/AlvaroAFricke", icono: "github" },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/",
+      href: "https://www.linkedin.com/in/alvarofricke/",
       icono: "linkedin",
     },
   ],
